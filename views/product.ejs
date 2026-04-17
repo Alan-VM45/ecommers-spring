@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- Botón volver -->
+  <header>
+    <a href="/home">← Volver al menú</a>
+    <a href="/cart" class="boton">Añadir al carrito</a>
+  </header>
+
+  <!-- Contenido principal del producto -->
+  <main class="producto-detalle">
+    <div class="imagen-producto">
+      <img src="<%= image %>" alt="<%= title %>">
+    </div>
+    <div class="info-producto">
+      <h1><%= title %></h1>
+      <p><%= description %></p>
+      <p><strong><%= price %> puntos</strong></p>
+    </div>
+  </main>
+
+  <!-- Productos sugeridos -->
+  <section class="sugerencias">
+    <h2>También podría interesarte</h2>
+    <div class="product-grid">
+      <% suggestions.forEach(suggestion => { %>
+        <div class="product">
+          <a href="/product/<%= suggestion.id %>">
+            <img src="<%= suggestion.image %>" alt="<%= suggestion.name %>">
+            <div><%= suggestion.name %></div>
+          </a>
+        </div>
+      <% }); %>
+    </div>
+  </section>
+
+</body>
+</html>
